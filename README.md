@@ -1,46 +1,61 @@
-# Astro Starter Kit: Basics
+# Mikaelinmaalaus Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+A modern, responsive website for **Mikaelinmaalaus**, a Finnish painting service focused on clean workmanship, clear pricing, and trustworthy customer communication.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The website is built with **Astro** and **Tailwind CSS**, with a lightweight structure designed for speed, SEO, and easy future maintenance.
 
-## 🚀 Project Structure
+## Project Overview
 
-Inside of your Astro project, you'll see the following folders and files:
+This project presents Mikaelinmaalaus as a professional local painting service through a clean landing page, service information, reference images, a contact page, and a simple price calculator flow.
+
+The goal of the site is to make it easy for customers to:
+
+- Understand what Mikaelinmaalaus offers
+- View before-and-after project references
+- Request a painting estimate
+- Contact the company quickly
+- Build trust through clear messaging and visual proof of work
+
+## Main Features
+
+- Responsive homepage
+- Clear call-to-action buttons
+- Price estimate / calculator page
+- Before-and-after references page
+- Contact page with phone and email details
+- Story page explaining the brand background
+- Reusable Astro components
+- Tailwind CSS styling
+- SEO-friendly static site structure
+
+## Tech Stack
+
+- **Astro**
+- **Tailwind CSS**
+- **JavaScript**
+- **HTML / CSS**
+- **PostCSS**
+- **Astro Sitemap**
+
+## Project Structure
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+├── src/
+│   ├── components/
+│   │   ├── ContactForm.astro
+│   │   ├── Footer.astro
+│   │   └── Header.astro
+│   ├── layouts/
+│   │   └── Layout.astro
+│   └── pages/
+│       ├── index.astro
+│       ├── laskuri.astro
+│       ├── referenssit.astro
+│       ├── tarinamme.astro
+│       └── yhteystiedot.astro
+├── astro.config.mjs
+├── package.json
+├── tailwind.config.js
+└── tsconfig.json
