@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Tarinamme – Mikaelinmaalaus"
+  description="Mikaelinmaalaus – Tarina, jossa ukrainalainen ahkeruus kohtaa suomalaisen tarkkuuden ja laatuajattelun."
+>
+  <section class="bg-white py-24">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+
+      <!-- Headline -->
+      <h1 
+        class="text-6xl sm:text-7xl font-bebas text-gray-900 mb-6 tracking-wide opacity-0 translate-y-8 transition-all duration-1000 ease-out"
+        style="animation: fadeInUp 1s ease-out forwards;"
+      >
+        Tarinamme
+      </h1>
+
+      <p 
+        class="text-2xl sm:text-3xl text-gray-800 font-medium mb-16 opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-200"
+        style="animation: fadeInUp 1s ease-out forwards; animation-delay: 0.2s;"
+      >
+        Maalaus, joka yhdistää ihmiset ja kodit.
+      </p>
+
+      <!-- Story text -->
+      <div 
+        class="space-y-10 text-xl sm:text-2xl text-gray-700 leading-relaxed max-w-3xl mx-auto opacity-0 translate-y-8 transition-all duration-1000 ease-out delay-400"
+        style="animation: fadeInUp 1s ease-out forwards; animation-delay: 0.4s;"
+      >
+        <p>
+          Kun sota muutti kaiken, ukrainalaiset ammattilaiset toivat ahkeruutensa Suomeen.
+          Täällä he kohtasivat suomalaisen, joka uskoo, että jokainen pinta ansaitsee täydellisen viimeistelyn —
+          ja että laatu on lupaus, ei pelkkä sana.
+        </p>
+
+        <p>
+          Meillä työ ei ole rutiini. Se on hetki, jolloin kodin tarina jatkuu.
+          Se on tarkkuutta, jonka näkee ja tuntee.
+          Ja se on yhteys asiakkaan ja tekijän välillä, joka kestää vuosia.
+        </p>
+
+        <p class="font-semibold text-gray-900">
+          Mikaelinmaalaus.
+          Kun haluat työn, joka tehdään <strong>kerralla oikein</strong> — ja joka jää elämään.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</Layout>
+
+
+

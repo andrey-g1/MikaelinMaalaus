@@ -1,0 +1,157 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Referenssit – Mikaelinmaalaus"
+  description="Ennen ja jälkeen -kuvia projekteistamme – näe itse työn laatu ja viimeistelyn taso."
+>
+
+  <style>
+    :root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+    /* Consistent fade-up (bottom → top) used across the site */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-black text-white overflow-hidden">
+    <!-- Background image -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="/images/after1.jpeg"
+        alt="Valmis maalausprojekti – tasainen ja kaunis lopputulos"
+        id="hero-bg"
+        class="w-full h-full object-cover opacity-40 pointer-events-none transform-gpu"
+      />
+      <div class="absolute inset-0 bg-black/40"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col items-center justify-center text-center min-h-[70vh] px-6">
+      <h1 class="text-5xl sm:text-6xl font-bebas mb-6 fade-up" data-delay="0">
+        Työtä, josta olemme ylpeitä
+      </h1>
+      <p class="text-2xl sm:text-3xl max-w-2xl mb-8 fade-up" data-delay="120">
+        Haluatko samanlaista laatua kotiisi?
+      </p>
+      <a
+        href="/laskuri"
+        class="bg-brand text-black font-bold text-xl sm:text-2xl px-10 py-5 rounded-full shadow hover:scale-105 transition fade-up"
+        data-delay="240"
+      >
+        📏 Laske hinta heti
+      </a>
+    </div>
+  </section>
+
+  <!-- Sticky CTA for mobile -->
+  <div class="fixed inset-x-0 bottom-0 sm:hidden z-40">
+    <a
+      href="/laskuri"
+      class="block text-center bg-brand text-black font-bold text-lg py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+    >
+      📏 Laske hinta heti
+    </a>
+  </div>
+
+  <!-- BEFORE / AFTER GALLERY -->
+  <section class="bg-white py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-4xl sm:text-5xl font-bebas text-center text-gray-900 mb-12 fade-up" data-delay="0">
+        Ennen ja jälkeen
+      </h2>
+
+      <!-- BEFORE -->
+      <div class="mb-16">
+        <h3 class="text-3xl font-semibold mb-8 text-center text-gray-800 fade-up" data-delay="0">Ennen</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <img src="/images/before1.jpeg" alt="Talomökki ennen maalausta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="0" />
+          <img src="/images/before2.jpeg" alt="Etukuisti ennen maalausta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="80" />
+          <img src="/images/before3.jpeg" alt="Talon pääty ennen maalausta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="160" />
+          <img src="/images/before4.jpeg" alt="Talon sivu ennen maalausta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="240" />
+          <img src="/images/before5.jpeg" alt="Lähikuva vanhasta maalipinnasta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="320" />
+          <img src="/images/before6.jpeg" alt="Takaterassi ennen maalausta" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="400" />
+        </div>
+      </div>
+
+      <!-- AFTER -->
+      <div class="mb-20">
+        <h3 class="text-3xl font-semibold mb-8 text-center text-gray-800 fade-up" data-delay="0">Jälkeen</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <img src="/images/after1.jpeg" alt="Takaterassi maalauksen jälkeen" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="0" />
+          <img src="/images/after2.jpeg" alt="Etukuisti maalauksen jälkeen" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="80" />
+          <img src="/images/after3.jpeg" alt="Talon pääty maalauksen jälkeen" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="160" />
+          <img src="/images/after4.jpeg" alt="Etuseinä ja ikkunat maalauksen jälkeen" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="240" />
+          <img src="/images/after5.jpeg" alt="Uusi maalipinta ja siisti työmaa" class="rounded-lg shadow-lg w-full h-72 object-cover fade-up" data-delay="320" />
+        </div>
+      </div>
+
+      <!-- FINAL CTA -->
+      <div class="text-center fade-up" data-delay="0">
+        <p class="text-xl text-gray-700 mb-6">
+          Haluatko, että kotisi näyttää tältä?
+        </p>
+        <a
+          href="/laskuri"
+          class="inline-block bg-brand text-black font-bold text-lg sm:text-xl px-8 py-4 rounded-full shadow hover:scale-105 transition"
+        >
+          Laske oma hintasi nyt
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax + zoom for hero; fade-up observer -->
+  <script is:inline>
+    // Parallax & gentle zoom
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY * 0.3;
+      const zoom = 1 + window.scrollY / 2000;
+      heroBg.style.transform = `translateY(${offset}px) scale(${zoom})`;
+    });
+    window.addEventListener('load', () => {
+      heroBg.animate(
+        [{ transform: 'scale(1.05)' }, { transform: 'scale(1)' }],
+        { duration: 6000, fill: 'forwards', easing: 'ease-out' }
+      );
+    });
+
+    // Consistent fade-up across the site
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const delay = e.target.getAttribute('data-delay') || 0;
+          e.target.style.transitionDelay = `${delay}ms`;
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  </script>
+</Layout>
+
+
+
+
+

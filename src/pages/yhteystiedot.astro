@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Yhteystiedot – Mikaelinmaalaus"
+  description="Ota meihin helposti yhteyttä."
+>
+  <style>
+    :root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <section class="bg-white pt-24 sm:pt-28 pb-36 sm:pb-28">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+
+      <!-- Title -->
+      <h1 class="text-5xl sm:text-6xl font-bebas tracking-tight text-gray-900 mb-8 fade-up" data-delay="0">
+        Yhteystiedot
+      </h1>
+
+      <!-- Contact Info -->
+      <div class="space-y-6 fade-up" data-delay="120">
+        <!-- Phone -->
+        <p class="text-2xl sm:text-3xl text-gray-900">
+          Puhelin:
+          <a href="tel:+358451809993" class="font-bold underline underline-offset-4 hover:text-[#00A86B]">
+            045&nbsp;180&nbsp;9993
+          </a>
+        </p>
+        <p class="text-base text-gray-600 -mt-2">
+          Puhelun hinta: oman operaattorin maksu.
+        </p>
+
+        <!-- Email -->
+        <p class="text-2xl sm:text-3xl text-gray-900">
+          Sähköposti:
+          <a href="mailto:info@mikaelinmaalaus.fi" class="font-bold underline underline-offset-4 hover:text-[#00A86B]">
+            info@mikaelinmaalaus.fi
+          </a>
+        </p>
+
+        <p class="text-base text-gray-600">
+          Aukiolo: ma–pe 8–18.
+        </p>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:block mt-12 fade-up" data-delay="240">
+        <a
+          href="/laskuri"
+          class="inline-flex items-center justify-center bg-[#00A86B] text-white font-semibold
+                 text-2xl px-10 py-5 rounded-2xl shadow-lg hover:bg-[#00945F] transition
+                 focus:outline-none focus-visible:ring-4 focus-visible:ring-black/10"
+          aria-label="Avaa laskuri ja laske arvio"
+        >
+          Laske helposti arvio hinnasta
+        </a>
+        <p class="mt-4 text-lg text-gray-600">
+          Arvio 30 sekunnissa. Ei kirjautumista.
+        </p>
+      </div>
+
+      <!-- Mobile CTA -->
+      <div class="md:hidden mt-10 space-y-4 fade-up" data-delay="360">
+        <a
+          href="/laskuri"
+          class="block border-2 border-[#00A86B] text-[#00A86B] font-semibold text-2xl px-8 py-5 rounded-2xl
+                 shadow-sm hover:bg-[#00A86B] hover:text-white transition focus:outline-none
+                 focus-visible:ring-4 focus-visible:ring-black/10 text-center"
+        >
+          📏 Laske arvio hinnasta
+        </a>
+        <p class="text-base text-gray-600">
+          Arvio 30 sekunnissa. Ei kirjautumista.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky call bar for mobile -->
+  <div class="fixed inset-x-0 bottom-0 sm:hidden z-40 fade-up" data-delay="480">
+    <a
+      href="tel:+358451809993"
+      class="block text-center bg-[#00A86B] text-white font-semibold text-lg sm:text-xl 
+             py-3 sm:py-4 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] max-w-[480px] mx-auto"
+      aria-label="Soita nyt numeroon 045 180 9993"
+    >
+      📞 Soita: 045&nbsp;180&nbsp;9993
+    </a>
+  </div>
+
+  <!-- Animation script -->
+  <script is:inline>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const delay = e.target.getAttribute('data-delay') || 0;
+          e.target.style.transitionDelay = `${delay}ms`;
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  </script>
+</Layout>
+
+
+
+
+
+
+

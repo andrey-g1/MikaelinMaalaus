@@ -1,22 +1,139 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+const {
+  title = "Mikaelinmaalaus – Laadukasta maalauspalvelua Etelä-Suomessa",
+  description = "Ammattimaista ja luotettavaa maalauspalvelua koteihin ja yrityksille Etelä-Suomen alueella.",
+  canonical = "https://mikaelinmaalaus.fi",
+  ogImage = "/images/after2.jpeg", // use your own strong image
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fi" dir="ltr" class="scroll-smooth">
+  <head>
+    <!-- Essentials -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Mikaelinmaalaus" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Theming (light/dark aware) -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#111111" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111" />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mikaelinmaalaus" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="fi_FI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MMaalus" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "PaintingService",
+        "@id": "https://mikaelinmaalaus.fi#paintingservice",
+        mainEntityOfPage: { "@type": "WebPage", "@id": "https://mikaelinmaalaus.fi", inLanguage: "fi" },
+        name: "Mikaelinmaalaus",
+        image: "https://mikaelinmaalaus.fi" + ogImage,
+        logo: "https://mikaelinmaalaus.fi/images/mlogo.png",
+        url: "https://mikaelinmaalaus.fi",
+        email: "info@mikaelinmaalaus.fi",
+        telephone: "+358451809993",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Aapramintie 8 B",
+          addressLocality: "Vantaa",
+          addressRegion: "Uusimaa",
+          postalCode: "01610",
+          addressCountry: "FI",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 60.256398962549355,
+          longitude: 24.867561411778563,
+        },
+        hasMap:
+          "https://www.google.com/maps/place/60.256398962549355,24.867561411778563",
+        priceRange: "€",
+        taxID: "FI3550993-1",
+        serviceType:
+          "Sisämaalaukset, ulkomaalaukset, julkisivumaalaus, seinien ja kattojen maalaus",
+        openingHours: ["Mo-Fr 08:00-18:00", "Sa 10:00-15:00"],
+        description:
+          "Luotettava ja ammattitaitoinen maalauspalvelu Etelä-Suomessa. Ulko- ja sisämaalaukset.",
+        areaServed: { "@type": "Place", name: "Etelä-Suomi" },
+        founder: { "@type": "Person", name: "Andrey Gurevich" },
+        sameAs: ["https://www.instagram.com/mikaelinmaalaus"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+358451809993",
+          contactType: "sales",
+          areaServed: "FI",
+          availableLanguage: ["fi", "en", "ru", "uk"],
+        },
+      })}
+    </script>
+
+    <!-- Tiny CSS for skip link (a11y, premium touch) -->
+    <style>
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: #111;
+        color: #fff;
+        padding: .75rem 1rem;
+        border-radius: .5rem;
+        z-index: 10000;
+      }
+      .skip-link:focus { left: .75rem; top: .75rem; outline: 3px solid #00A86B; }
+    </style>
+  </head>
+
+  <body class="bg-white text-gray-900 font-poppins min-h-screen flex flex-col">
+    <a href="#main" class="skip-link">Siirry sisältöön</a>
+
+    <Header />
+
+    <!-- main landmark with id for skip link; padding top accounts for fixed header -->
+    <main id="main" class="flex-grow pt-20">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

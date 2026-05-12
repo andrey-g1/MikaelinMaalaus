@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mikaelinmaalaus.fi/sitemap.xml
+Host: https://mikaelinmaalaus.fi

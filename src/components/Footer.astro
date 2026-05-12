@@ -1,0 +1,111 @@
+---
+const year = new Date().getFullYear();
+---
+
+<style>
+  :root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+  /* Footer enter + stagger */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .footer-reveal {
+    opacity: 0;
+    animation: rise .9s var(--ease) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .footer-reveal { opacity: 1; animation: none; transform: none; }
+  }
+
+  /* Subtle hover scale for icons (desktop only) */
+  @media (hover:hover) {
+    .icon-zoom:hover { transform: scale(1.04); }
+    .icon-zoom { transition: transform .25s var(--ease), opacity .25s var(--ease); }
+  }
+</style>
+
+<footer class="bg-gray-900 text-white font-montserrat text-sm mt-12">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
+
+    <!-- Brand & Tagline -->
+    <div class="text-center md:text-left space-y-4 footer-reveal" style="--d:0ms">
+      <img
+        src="/images/mlogo.png"
+        alt="Mikaelinmaalaus logo"
+        class="h-20 mx-auto md:mx-0"
+      />
+      <p class="text-2xl sm:text-3xl font-semibold leading-snug">
+        Laadukasta maalausta –<br class="hidden md:block" />
+        yksi koti kerrallaan.
+      </p>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="text-center md:text-left space-y-2 text-lg md:text-base footer-reveal" style="--d:120ms">
+      <p>
+        <a href="mailto:info@mikaelinmaalaus.fi" class="hover:text-brand">
+          info@mikaelinmaalaus.fi
+        </a>
+      </p>
+      <p>
+        <a href="tel:+358451809993" class="hover:text-brand">
+          +358 45 180 9993
+        </a>
+      </p>
+      <p class="text-gray-400 text-base md:text-sm mt-4">
+        © {year} Mikaelinmaalaus. Kaikki oikeudet pidätetään.
+      </p>
+    </div>
+
+    <!-- Social (white icons, staggered reveal) -->
+    <div class="flex flex-col space-y-8 items-center md:items-end">
+
+      <!-- Instagram -->
+      <div class="text-center footer-reveal" style="--d:240ms">
+        <a
+          href="https://www.instagram.com/mikaelinmaalaus"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Avaa Instagramissa"
+          class="flex flex-col items-center hover:opacity-90 transition icon-zoom"
+        >
+          <!-- Proper white Instagram glyph -->
+          <svg viewBox="0 0 24 24" class="w-20 h-20 md:w-14 md:h-14 text-white fill-white">
+            <path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.31.975.975 1.248 2.242 1.31 3.608.058 1.266.069 1.646.069 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.31 3.608-.975.975-2.242 1.248-3.608 1.31-1.266.058-1.646.069-4.85.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.31-.975-.975-1.248-2.242-1.31-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.31-3.608C4.518 2.567 5.785 2.295 7.151 2.233 8.417 2.175 8.797 2.163 12 2.163Zm0-2.163C8.741 0 8.332.014 7.052.072 5.771.13 4.659.428 3.68 1.407 2.701 2.386 2.404 3.498 2.346 4.779 2.287 6.059 2.273 6.469 2.273 9.728v4.545c0 3.259.014 3.668.072 4.949.058 1.281.355 2.393 1.334 3.372.979.979 2.091 1.276 3.372 1.334 1.281.058 1.69.072 4.949.072s3.668-.014 4.949-.072c1.281-.058 2.393-.355 3.372-1.334.979-.979 1.276-2.091 1.334-3.372.058-1.281.072-1.69.072-4.949V9.728c0-3.259-.014-3.668-.072-4.949-.058-1.281-.355-2.393-1.334-3.372C19.393.427 18.281.13 17 .072 15.719.014 15.31 0 12 0Z"/>
+            <path fill="currentColor" d="M12 5.838a6.162 6.162 0 1 0 0 12.324A6.162 6.162 0 0 0 12 5.838Zm0 10.162a4 4 0 1 1 0-8.001 4 4 0 0 1 0 8.001Z"/>
+            <circle fill="currentColor" cx="18.406" cy="5.595" r="1.44"/>
+          </svg>
+          <span class="mt-2 text-lg md:text-sm font-semibold">Instagram</span>
+        </a>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="text-center footer-reveal" style="--d:360ms">
+        <a
+          href="https://wa.me/358451809993"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title="Avaa WhatsAppissa"
+          class="flex flex-col items-center hover:opacity-90 transition icon-zoom"
+        >
+          <svg viewBox="0 0 24 24" class="w-20 h-20 md:w-14 md:h-14 text-white fill-white">
+            <path fill="currentColor" d="M12.04 2c-5.5 0-9.97 4.47-9.97 9.97 0 1.76.47 3.47 1.36 4.97L2 22l5.22-1.37c1.45.81 3.09 1.24 4.8 1.24h.01c5.5 0 9.97-4.47 9.97-9.97S17.54 2 12.04 2Zm0 17.66h-.01a7.63 7.63 0 0 1-3.89-1.06l-.28-.17-3.09.81.82-3-.18-.29a7.58 7.58 0 0 1-1.16-4.1c0-4.19 3.41-7.6 7.6-7.6 4.19 0 7.6 3.41 7.6 7.6s-3.41 7.61-7.6 7.61Zm4.15-5.64c-.23-.12-1.34-.66-1.55-.74-.21-.08-.36-.12-.5.12-.15.23-.58.73-.71.88-.13.15-.26.17-.49.06-.23-.12-.97-.36-1.85-1.14-.68-.61-1.14-1.37-1.27-1.6-.13-.23-.01-.36.1-.48.1-.1.23-.26.34-.4.12-.13.15-.23.23-.39.08-.15.04-.29-.02-.41-.06-.12-.5-1.21-.69-1.66-.18-.43-.37-.37-.5-.38-.13-.01-.29-.01-.44-.01-.15 0-.4.06-.61.29-.21.23-.8.78-.8 1.91 0 1.13.82 2.22.94 2.37.12.15 1.6 2.44 3.9 3.42.55.24.98.39 1.31.5.55.18 1.05.15 1.44.09.44-.07 1.34-.55 1.53-1.09.19-.55.19-1.02.13-1.1-.06-.09-.21-.15-.44-.27Z"/>
+          </svg>
+          <span class="mt-2 text-lg md:text-sm font-semibold">WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+
+
+

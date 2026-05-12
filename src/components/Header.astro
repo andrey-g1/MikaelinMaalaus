@@ -1,0 +1,54 @@
+<nav
+  class="bg-gradient-to-r from-black via-gray-900 to-black fixed top-0 left-0 right-0 z-50 text-white font-bebas"
+  role="navigation"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Logo Row -->
+    <div class="flex justify-between items-center h-16">
+      <a href="/" aria-label="Etusivu" title="Etusivu">
+        <img
+          src="/images/mlogo.png"
+          alt="Mikaelinmaalaus logo"
+          class="h-12 sm:h-16 w-auto max-w-[160px]"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex space-x-8 text-lg items-center">
+        <a href="/" class="hover:text-brand transition-colors">Etusivu</a>
+        <a href="/tarinamme" class="hover:text-brand transition-colors">Tarinamme</a>
+        <a href="/referenssit" class="hover:text-brand transition-colors">Referenssit</a>
+        <a href="/laskuri" class="hover:text-brand transition-colors">Laskuri</a>
+        <a href="/yhteystiedot" class="hover:text-brand transition-colors">Yhteystiedot</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="md:hidden relative">
+        <input type="checkbox" id="menu-toggle" class="hidden peer" />
+        <label
+          for="menu-toggle"
+          class="cursor-pointer bg-[#00A86B] hover:bg-[#00945F] px-4 py-2 rounded-lg text-lg font-bold flex items-center gap-2"
+        >
+          📍 Valikko
+        </label>
+
+        <!-- Mobile Dropdown -->
+        <div
+          class="peer-checked:flex hidden absolute right-0 mt-2 bg-white text-gray-900 shadow-lg rounded-xl flex-col space-y-3 py-6 px-6 w-60 font-sans z-40"
+        >
+          <label for="menu-toggle" class="self-end text-xl cursor-pointer">✕</label>
+          <a href="/" class="bg-[#00A86B] text-white text-lg font-bold px-4 py-3 rounded-xl text-center shadow hover:bg-[#00945F]">🏠 Etusivu</a>
+          <a href="/tarinamme" class="bg-gray-100 text-lg font-bold px-4 py-3 rounded-xl text-center shadow hover:bg-gray-200">📖 Tarinamme</a>
+          <a href="/referenssit" class="bg-gray-100 text-lg font-bold px-4 py-3 rounded-xl text-center shadow hover:bg-gray-200">📸 Referenssit</a>
+          <a href="/laskuri" class="bg-[#FFD700] text-black text-lg font-bold px-4 py-3 rounded-xl text-center shadow hover:bg-yellow-400">💰 Laskuri</a>
+          <a href="/yhteystiedot" class="bg-gray-100 text-lg font-bold px-4 py-3 rounded-xl text-center shadow hover:bg-gray-200">📞 Yhteystiedot</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+
+

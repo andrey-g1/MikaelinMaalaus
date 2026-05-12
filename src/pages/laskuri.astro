@@ -1,0 +1,250 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Laskuri – Mikaelinmaalaus"
+  description="Laske nopeasti suuntaa-antava hinta maalausprojektille Etelä-Suomessa."
+>
+  <style>
+    /* Motion tokens */
+    :root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+    /* Hero zoom */
+    .hero-zoom { animation: zoomHero 6s var(--ease) forwards; }
+    @keyframes zoomHero { 0%{transform:scale(1.05)}100%{transform:scale(1)} }
+
+    /* Fade-up on scroll */
+    .fade-up { opacity:0; transform:translateY(20px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+    .in-view { opacity:1; transform:translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-zoom { animation: none !important; }
+      .fade-up { transition: none !important; opacity: 1 !important; transform: none !important; }
+    }
+
+    input, textarea, select, button { font-size: 16px; } /* prevent iOS zoom jump */
+    .dark-bg label { color: #e5e7eb; }
+
+    #laskuri-section .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: clamp(1.25rem, 2.5vw, 2.5rem);
+      box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 30px rgba(0,0,0,.10);
+      outline: 1px solid rgba(0,0,0,.04);
+    }
+
+    #laskuri-section input[type="number"],
+    #laskuri-section input[type="text"],
+    #laskuri-section input[type="tel"],
+    #laskuri-section input[type="email"],
+    #laskuri-section textarea,
+    #laskuri-section select {
+      width: 100%;
+      border: 2px solid #e5e7eb;
+      background: #ffffff !important;
+      color: #111827 !important;
+      border-radius: 18px;
+      padding: 14px 16px;
+      line-height: 1.4;
+      font-size: clamp(18px, 2.4vw, 20px);
+      box-shadow: 0 1px 2px rgba(0,0,0,.03);
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    #laskuri-section input:focus,
+    #laskuri-section textarea:focus,
+    #laskuri-section select:focus {
+      outline: none;
+      border-color: #00A86B;
+      box-shadow: 0 0 0 4px rgba(0,168,107,.18);
+    }
+    #laskuri-section input:-webkit-autofill {
+      box-shadow: 0 0 0 1000px #ffffff inset !important;
+      -webkit-text-fill-color: #111827 !important;
+    }
+
+    #laskuri-section input[type="checkbox"] {
+      inline-size: 24px; block-size: 24px;
+      border-radius: 6px;
+      border: 2px solid #d1d5db;
+      background: #fff;
+      accent-color: #00A86B;
+    }
+
+    #laskuri-section .btn-primary {
+      background: #00A86B; color: #fff; font-weight: 800;
+      font-size: clamp(18px, 2.6vw, 20px);
+      padding: 16px 28px; border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 18px rgba(0,168,107,.25);
+      transition: transform .08s ease, box-shadow .2s var(--ease), background-color .2s var(--ease);
+    }
+    #laskuri-section .btn-primary:hover { background:#00945F; }
+    #laskuri-section .btn-primary:active { transform: translateY(1px); }
+
+    #laskuri-section .result-card {
+      background:#fff; border: 1px solid rgba(0,0,0,.06);
+      border-radius: 20px; box-shadow: 0 8px 22px rgba(0,0,0,.08);
+    }
+
+    #laskuri-section .field-label { font-size: clamp(20px, 2.8vw, 22px); font-weight: 700; letter-spacing: .2px; }
+    #laskuri-section .helper { color:#4b5563; font-size: 14px; }
+  </style>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden dark-bg">
+    <img src="/images/after2.jpeg" alt="Valmis maalausprojekti – raikas ja moderni ulkonäkö"
+         class="w-full h-[60vh] sm:h-[65vh] object-cover hero-zoom" />
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+      <h1 class="text-[40px] sm:text-6xl leading-tight font-bebas text-white mb-3 fade-up">Maalauslaskuri</h1>
+      <p class="text-lg sm:text-2xl text-white mb-5 max-w-[30ch] fade-up">Syötä pinta-ala ja näe arvio heti</p>
+      <a href="#laskuri-section"
+         class="bg-[#00A86B] text-white font-bold text-xl sm:text-2xl px-6 sm:px-8 py-4 rounded-2xl shadow hover:bg-[#00945F] transition">
+        📏 Laske hinta nyt
+      </a>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="laskuri-section" class="bg-white py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="card fade-up">
+        <form id="laskuri" class="grid sm:grid-cols-2 gap-6 sm:gap-8">
+          <div class="sm:col-span-2">
+            <label for="area" class="field-label text-gray-900 mb-2 block">Pinta-ala (m²)</label>
+            <input id="area" type="number" min="0" step="1" inputmode="numeric" autocomplete="off"
+                   placeholder="Esim. 120" required>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn-primary">Laske hinta</button>
+          </div>
+        </form>
+
+        <!-- RESULTS -->
+        <div id="result" class="mt-8 sm:mt-10 hidden fade-up" role="status" aria-live="polite">
+          <h2 class="text-2xl sm:text-3xl font-bebas text-gray-900 mb-4">Arvio</h2>
+          <div class="result-card p-5 sm:p-6 grid sm:grid-cols-2 gap-4 sm:gap-6 text-base sm:text-lg text-gray-800">
+            <p><span class="font-semibold">Työ (alv 0):</span> <span id="work"></span> €</p>
+            <p><span class="font-semibold">Välisumma:</span> <span id="subtotal"></span> €</p>
+            <p><span class="font-semibold">ALV (25,5%):</span> <span id="vatOut"></span> €</p>
+            <p class="sm:col-span-2 text-xl sm:text-2xl">
+              <span class="font-bold">Yhteensä (sis. ALV):</span> <span id="total"></span> €
+            </p>
+          </div>
+
+          <p class="mt-4 text-green-700 text-base sm:text-lg font-medium">✅ Tämä hinta on voimassa 30. syyskuuta 2025 saakka.</p>
+          <p class="text-gray-600 text-sm sm:text-base">* Suuntaa-antava arvio. Pyydä meiltä sitova tarjous.</p>
+
+          <!-- SAVE ESTIMATE -->
+          <form id="saveEstimateForm" name="save-estimate" method="POST" action="/kiitos"
+                data-netlify="true" netlify-honeypot="bot-field" class="mt-8 card space-y-5">
+            <input type="hidden" name="form-name" value="save-estimate" />
+            <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
+            <input type="hidden" name="area" id="hiddenArea" />
+            <input type="hidden" name="workCost" id="hiddenWorkCost" />
+            <input type="hidden" name="subtotalCost" id="hiddenSubtotalCost" />
+            <input type="hidden" name="vatCost" id="hiddenVatCost" />
+            <input type="hidden" name="totalCost" id="hiddenTotalCost" />
+
+            <div class="hidden md:block">
+              <label for="emailDesktop" class="block text-lg font-semibold text-gray-900 mb-2">Sähköpostiosoite</label>
+              <input type="email" id="emailDesktop" name="email" autocomplete="email" required />
+            </div>
+
+            <div class="md:hidden space-y-4">
+              <p class="helper">Syötä puhelinnumero tai sähköposti</p>
+              <div>
+                <label for="phoneMobile" class="block text-lg font-semibold text-gray-900 mb-2">Puhelinnumero</label>
+                <input type="tel" id="phoneMobile" name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9\\s+]{8,}" />
+              </div>
+              <div>
+                <label for="emailMobile" class="block text-lg font-semibold text-gray-900 mb-2">Sähköposti</label>
+                <input type="email" id="emailMobile" name="email" autocomplete="email" />
+              </div>
+              <p id="contactError" class="hidden text-red-600 text-sm">Anna puhelinnumero tai sähköposti.</p>
+            </div>
+
+            <button type="submit" class="btn-primary w-full">💾 Tallenna arvio ja sitouta hinta</button>
+            <p class="text-xs sm:text-sm text-gray-600 text-center">
+              Tallennamme arviosi ja lähetämme sen sinulle sähköpostitse. Tämä lukitsee hinnan määräaikaan asti.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    const form = document.getElementById('laskuri');
+    const el = (id) => document.getElementById(id);
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const area = Number(el('area').value) || 0;
+      const rate = 15; // €/m²
+      const vatPct = 25.5;
+
+      let work = area * rate;
+      const subtotal = work;
+      const vat = subtotal * (vatPct / 100);
+      const total = subtotal + vat;
+
+      const fmt = (n) => n.toFixed(2).replace('.', ',');
+
+      el('work').textContent = fmt(work);
+      el('subtotal').textContent = fmt(subtotal);
+      el('vatOut').textContent = fmt(vat);
+      el('total').textContent = fmt(total);
+
+      const set = (hid, val) => { const x = el(hid); if (x) x.value = val; };
+      set('hiddenArea', String(area));
+      set('hiddenWorkCost', fmt(work));
+      set('hiddenSubtotalCost', fmt(subtotal));
+      set('hiddenVatCost', fmt(vat));
+      set('hiddenTotalCost', fmt(total));
+
+      const resultEl = document.getElementById('result');
+      resultEl.classList.remove('hidden');
+      requestAnimationFrame(() => resultEl.classList.add('in-view'));
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const saveForm = document.getElementById('saveEstimateForm');
+    saveForm?.addEventListener('submit', (e) => {
+      const phone = document.getElementById('phoneMobile')?.value.trim();
+      const email = document.getElementById('emailMobile')?.value.trim();
+      const errorEl = document.getElementById('contactError');
+      const onMobile = window.matchMedia('(max-width: 767px)').matches;
+
+      if (onMobile) {
+        const ok = (phone && phone.length >= 8) || (email && email.includes('@'));
+        if (!ok) {
+          e.preventDefault();
+          errorEl.classList.remove('hidden');
+          errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          errorEl.classList.add('hidden');
+        }
+      }
+    });
+  </script>
+</Layout>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,11 +1,179 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.astro";
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Mikaelinmaalaus – Maalauspalvelut Etelä-Suomessa"
+  description="Ukrainalainen ahkeruus ja suomalainen tarkkuus – työtä, joka tehdään kerralla oikein. Pyydä tarjous tai laske hinta heti."
+>
+  <style>
+    :root { --ease: cubic-bezier(.2,.8,.2,1); }
+
+    /* Fade-up */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .in-view { opacity: 1; transform: translateY(0); }
+
+    /* Hero zoom parallax stays */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+
+  <!-- Hero Section -->
+  <section class="relative bg-black text-white pt-28 pb-24 overflow-hidden">
+    <!-- Background image with parallax & zoom -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="/images/after3.jpeg"
+        alt="Kauniisti maalattu omakotitalo – valmis projekti"
+        id="hero-bg"
+        class="w-full h-full object-cover opacity-30 pointer-events-none transform-gpu"
+      />
+    </div>
+
+    <!-- Overlay content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-6 text-center md:text-left">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-12">
+        <!-- Left content -->
+        <div class="flex-1 fade-up">
+          <img
+            src="/images/mlogo.png"
+            alt="Mikaelinmaalaus logo"
+            class="mx-auto md:mx-0 h-36 sm:h-44 mb-6"
+          />
+          <h1 class="text-5xl sm:text-6xl font-bebas leading-tight mb-6">
+            Mikaelinmaalaus
+          </h1>
+          <p class="text-2xl sm:text-3xl font-light max-w-xl mx-auto md:mx-0 leading-relaxed mb-8">
+            Ukrainalainen ahkeruus ja suomalainen tarkkuus – työtä, joka tehdään <strong>kerralla oikein</strong>.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <a
+              href="/yhteystiedot"
+              class="inline-block bg-brand text-black font-bold text-lg px-8 py-4 rounded-full shadow hover:scale-105 transition"
+            >
+              Pyydä Tarjous
+            </a>
+            <a
+              href="/laskuri"
+              class="inline-block bg-white/90 text-black font-bold text-lg px-8 py-4 rounded-full shadow hover:scale-105 transition"
+            >
+              Laske Hinta
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Calculator promo box -->
+        <div class="bg-white text-black rounded-3xl shadow-xl p-8 md:w-96 fade-up delay-200">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-4">Laske hinta heti</h2>
+          <p class="text-lg mb-6 opacity-90">Ei piilokuluja – selkeä arvio muutamassa sekunnissa</p>
+          <a
+            href="/laskuri"
+            class="block w-full text-center bg-brand text-black font-bold py-4 rounded-full shadow hover:scale-[1.02] transition"
+          >
+            Avaa laskuri →
+          </a>
+        </div>
+      </div>
+
+	<!-- Trust badges + 2% note -->
+	<div class="mt-12 flex flex-col items-center fade-up delay-400">
+		<div class="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+	  	<div class="flex items-center text-yellow-400 text-3xl leading-none">
+			<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+	  	</div>
+	  	<p class="text-white text-lg mt-2 sm:mt-0">Asiakkaiden keskiarvo 5/5</p>
+	  	<span class="inline-flex items-center bg-green-600/20 text-green-200 text-sm font-medium px-3 py-1 rounded-full mt-2 sm:mt-0">
+			🌻 Lahjoitamme 2% jokaisesta projektista Ukrainan hyväksi
+	  	</span>
+		</div>
+  	</div>
+  
+  </section>
+
+  <!-- What We Do -->
+  <section class="bg-white py-20 fade-up">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-4xl sm:text-5xl font-bebas text-gray-800 mb-8">Mitä me teemme</h2>
+      <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-12 leading-relaxed">
+        Tarjoamme sisä- ja ulkomaalaukset sekä maksuttoman arviointikäynnin.
+        Nopeus, siisteys ja reilu hinta – aina.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="bg-gray-100 py-20 fade-up">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-4xl sm:text-5xl font-bebas text-gray-800 mb-8">Miksi valita meidät?</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-left text-gray-700 text-lg">
+        <div class="bg-white p-8 rounded shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-2xl mb-3">Laadukasta työtä</h3>
+          <p>Viimeistely ja siisteys jokaisessa projektissa – kuin omaan kotiin tehtynä.</p>
+        </div>
+        <div class="bg-white p-8 rounded shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-2xl mb-3">Edulliset hinnat</h3>
+          <p>Hintamme ovat kilpailukykyisiä ja laadusta tinkimättä.</p>
+        </div>
+        <div class="bg-white p-8 rounded shadow hover:shadow-lg transition">
+          <h3 class="font-semibold text-2xl mb-3">Joustavat aikataulut</h3>
+          <p>Työ tehdään silloin kun sinulle sopii – myös iltaisin ja viikonloppuisin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Section -->
+  <section class="bg-white py-20 fade-up">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-4xl sm:text-5xl font-bebas text-gray-800 mb-8">Asiakaspalaute</h2>
+    <blockquote class="bg-gray-100 border-l-4 border-brand p-8 rounded-lg shadow text-left">
+        <p class="text-2xl italic mb-4 leading-relaxed">
+          "Tosi nopeaa ja siistiä työtä. Sovittu aikataulu piti ja lopputulos ylitti odotukset."
+        </p>
+        <footer class="text-gray-600 font-semibold text-lg">– Riitta, Askola</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand text-black py-16 text-center fade-up">
+    <h2 class="text-4xl sm:text-5xl font-bold mb-4">Tarvitsetko maalausapua?</h2>
+    <p class="text-xl mb-8">Ota meihin yhteyttä ja pyydä maksuton tarjous!</p>
+    <a
+      href="/yhteystiedot"
+      class="inline-block bg-black text-white font-bold px-10 py-4 rounded-full hover:bg-gray-800 transition text-lg"
+    >
+      Ota yhteyttä
+    </a>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" class="py-20 bg-white fade-up">
+    <ContactForm />
+  </section>
+
+  <!-- Scripts -->
+  <script is:inline>
+    // Fade-up observer
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Parallax + zoom
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY * 0.3;
+      const zoom = 1 + window.scrollY / 2000;
+      heroBg.style.transform = `translateY(${offset}px) scale(${zoom})`;
+    });
+    window.addEventListener('load', () => {
+      heroBg.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }],
+        { duration: 8000, fill: 'forwards', easing: 'ease-out' }
+      );
+    });
+  </script>
 </Layout>
